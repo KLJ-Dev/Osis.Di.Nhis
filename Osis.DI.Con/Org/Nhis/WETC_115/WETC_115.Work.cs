@@ -10,12 +10,6 @@ namespace Osis.DI.Con.Nhis
 {
     public partial class WETC_115
     {
-        internal List<string> QueryDetails(NhisDocumentQueryContext context, IEnumerable<DataRow> rows)
-        {
-            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
-            throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
-        }
-
         /// <summary>
         /// 서비스정의서의 상세 출력 데이터셋(ds_ListTemp)을 검증한다.
         /// 실제 서버의 출력 구조는 업무 HAR가 없어 추가 확인이 필요하다.
@@ -48,7 +42,7 @@ namespace Osis.DI.Con.Nhis
             return value;
         }
 
-        private string RequestDetail(NhisDocumentQueryContext context, DataRow row)
+        private string RequestDetail(Dictionary<string, string> company, DataRow row)
         {
             // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
