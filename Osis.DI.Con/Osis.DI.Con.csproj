@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="15.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7DDA7DC1-2A32-4987-B76E-91D2ADADF096}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Osis.DI.Con</RootNamespace>
+    <AssemblyName>Osis.DI.Con</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>false</Deterministic>
+    <ProjectTypeGuids>{60DC8134-EBA5-43B8-BCC9-BB4BC16C2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Web" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Cert\CertResult.cs" />
+    <Compile Include="Common\Api\ApiAttribute.cs" />
+    <Compile Include="Common\Result\Result.cs" />
+    <Compile Include="Common\Result\IResult.cs" />
+    <Compile Include="Common\Service\absService.cs" />
+    <Compile Include="Common\Service\ServiceAttribute.cs" />
+    <Compile Include="Common\Works\WorkFlow.cs" />
+    <Compile Include="Common\Works\Work.cs" />
+    <Compile Include="Common\Parameter\Parameter.cs" />
+    <Compile Include="Common\Parameter\ParameterList.cs" />
+    <Compile Include="Common\Service\IService.cs" />
+    <Compile Include="Common\Parameter\BaseParameters.cs" />
+    <Compile Include="Org\Nhis\Api.cs" />
+    <Compile Include="Org\Nhis\LOGIN\Login.Work.cs" />
+    <Compile Include="Org\Nhis\LOGIN\Login.Parameters.cs" />
+    <Compile Include="Org\Nhis\LOGIN\Login.WorkFlow.cs" />
+    <Compile Include="Org\Nhis\LOGIN\Login.cs" />
+    <Compile Include="Org\Nhis\Common\NhisSettings.cs" />
+    <Compile Include="Org\Nhis\Common\AuthManager.cs" />
+    <Compile Include="Org\Nhis\WETC_110\WETC_110.Work.cs" />
+    <Compile Include="Org\Nhis\WETC_110\WETC_110.Parameters.cs" />
+    <Compile Include="Org\Nhis\WETC_110\WETC_110.WorkFlow.cs" />
+    <Compile Include="Org\Nhis\WETC_110\WETC_110.cs" />
+    <Compile Include="Org\Nhis\WETC_110\WETC_110.Query.cs" />
+    <Compile Include="Org\Nhis\WETC_111\WETC_111.Work.cs" />
+    <Compile Include="Org\Nhis\WETC_111\WETC_111.Parameters.cs" />
+    <Compile Include="Org\Nhis\WETC_111\WETC_111.WorkFlow.cs" />
+    <Compile Include="Org\Nhis\WETC_115\WETC_115.Work.cs" />
+    <Compile Include="Org\Nhis\WETC_115\WETC_115.Parameters.cs" />
+    <Compile Include="Org\Nhis\WETC_115\WETC_115.WorkFlow.cs" />
+    <Compile Include="Org\Nhis\WETC_111\WETC_111.cs" />
+    <Compile Include="Org\Nhis\WETC_115\WETC_115.cs" />
+    <Compile Include="Api.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Osis.DI.Tools\Osis.DI.Tools.csproj">
+      <Project>{D98C6D5C-458B-4167-B785-0A1BD034B6CB}</Project>
+      <Name>Osis.DI.Tools</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <ItemGroup>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Numerics" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Cert\CertForm.xaml.cs">
+      <DependentUpon>CertForm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Cert\Engine\Interface\IEngine.cs" />
+    <Compile Include="Cert\Engine\WithoutWss\Engine.cs" />
+    <Compile Include="Cert\Engine\WithoutWss\Tools_FindCerts.cs" />
+    <Compile Include="Cert\PfxPasswordForm.xaml.cs">
+      <DependentUpon>PfxPasswordForm.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Cert\CertForm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Cert\PfxPasswordForm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+</Project>

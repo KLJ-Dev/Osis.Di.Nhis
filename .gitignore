@@ -1,0 +1,13 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+prg/
+*.user
+*.suo
+*.pdb
+*.log
+*.har
+*.pfx
+*.p12
+*.key
+*.der

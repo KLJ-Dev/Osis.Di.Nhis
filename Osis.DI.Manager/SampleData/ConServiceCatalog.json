@@ -1,0 +1,161 @@
+[
+  {
+    "Org": "NHIS",
+    "Code": "LOGIN",
+    "Inputs": [
+      {
+        "Name": "appCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "orgCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "svcCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "CERTINFO",
+        "Group": "로그인",
+        "Required": true,
+        "Evidence": "Login.Parameters.cs"
+      },
+      {
+        "Name": "CERTPW",
+        "Group": "로그인",
+        "Required": true,
+        "Evidence": "Login.Parameters.cs"
+      },
+      {
+        "Name": "MDT_FIRM_NM",
+        "Group": "로그인",
+        "Required": false,
+        "Evidence": "Login.Parameters.cs"
+      },
+      {
+        "Name": "MDT_FIRM_MGMT_NO",
+        "Group": "로그인",
+        "Required": false,
+        "Evidence": "Login.Parameters.cs"
+      }
+    ],
+    "Outputs": []
+  },
+  {
+    "Org": "NHIS",
+    "Code": "WETC_110",
+    "Inputs": [
+      {
+        "Name": "appCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "orgCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "svcCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "DOCID",
+        "Group": "업무",
+        "Required": false,
+        "Evidence": "WETC_110.Parameters.cs"
+      },
+      {
+        "Name": "PROG_STAT",
+        "Group": "업무",
+        "Required": false,
+        "Evidence": "WETC_110.Parameters.cs"
+      },
+      {
+        "Name": "FROM_DATE",
+        "Group": "업무",
+        "Required": false,
+        "Evidence": "WETC_110.Parameters.cs"
+      },
+      {
+        "Name": "TO_DATE",
+        "Group": "업무",
+        "Required": false,
+        "Evidence": "WETC_110.Parameters.cs"
+      }
+    ],
+    "Outputs": [
+      {
+        "Name": "ds_list",
+        "Fields": [
+          "GOJI_YYYYMM",
+          "GOJI_CHASU",
+          "WRT_CHASU",
+          "WRT_DUP_SEQ",
+          "FIRM_SYM",
+          "UNIT_FIRM_SYM",
+          "NATION_FINANCE_CD"
+        ]
+      }
+    ]
+  },
+  {
+    "Org": "NHIS",
+    "Code": "WETC_111",
+    "Inputs": [
+      {
+        "Name": "appCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "orgCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "svcCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "PROG_STAT",
+        "Group": "업무",
+        "Required": false,
+        "Evidence": "WETC_111.Parameters.cs"
+      },
+      {
+        "Name": "FROM_DATE",
+        "Group": "업무",
+        "Required": false,
+        "Evidence": "WETC_111.Parameters.cs"
+      },
+      {
+        "Name": "TO_DATE",
+        "Group": "업무",
+        "Required": false,
+        "Evidence": "WETC_111.Parameters.cs"
+      }
+    ],
+    "Outputs": [
+      {
+        "Name": "ds_ListTemp",
+        "Fields": []
+      }
+    ]
+  }
+]
