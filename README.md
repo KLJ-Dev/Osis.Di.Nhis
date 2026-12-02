@@ -11,6 +11,8 @@
 | 항목 | 내용 |
 |---|---|
 | 개발 언어 | C# |
+| 개발 및 개선 기간 | 2024년 ~ 2026년 10월 (상용 엔진) |
+| 공개용 구조 정리 | 2026년 11월 ~ 12월 |
 | 프레임워크 | .NET Framework 4.0 |
 | UI | WPF |
 | 개발 목적 | 공공기관 업무 자동화 및 ERP 데이터 연동 |
@@ -43,23 +45,57 @@
 
 <br/>
 
-## 📌 3. 프로젝트 구성
+## 📌 3. 프로젝트 구성 및 구동 방식
 
-| 프로젝트 | 역할 |
-|---|---|
-| Osis.DI.Manager | 서비스 호출 및 파라미터 설정 UI |
-| Osis.DI.Con | 서비스 정의 및 업무 실행 구조 |
-| Osis.DI.Exctr | 외부 명령 검증 및 서비스 실행 |
-| Osis.DI.Tools | 공통 통신 및 데이터 처리 |
+### 3.1. 프로젝트 구조
 
-### 3.1. 서비스 설계 구조
+```mermaid
+flowchart TD
+    M["Osis.DI.Manager<br/>WPF 서비스 호출"]
+    E["Osis.DI.Exctr<br/>외부 명령 파싱 · 검증"]
+    subgraph C["Osis.DI.Con"]
+        A["Con.Api"]
+        N["Nhis.Api"]
+        S["Service"]
+        P["Parameter"]
+        F["WorkFlow"]
+        W["Work"]
+        A --> N --> S
+        S --> P
+        S --> F --> W
+    end
+    T["Osis.DI.Tools<br/>공통 통신 · 데이터 파싱 · 인증서 처리"]
+    M --> A
+    E --> A
+    W --> T
+```
 
-| 구성 요소 | 역할 |
-|---|---|
-| Service | 기관별 서비스 정의 |
-| Parameter | 입력 및 출력 데이터 정의 |
-| Work | 단위 업무 로직 구현 |
-| WorkFlow | 업무 실행 순서 및 데이터 흐름 관리 |
+Manager와 Exctr는 동일한 Con 실행 계층을 사용합니다. 기관별 서비스 정의와 공통 실행 도구를 분리하여 관리합니다.
+
+### 3.2. 서비스 구동 방식
+
+```mermaid
+sequenceDiagram
+    participant M as Manager
+    participant C as Con.Api
+    participant N as Nhis.Api
+    participant S as Service
+    participant F as WorkFlow
+    participant W as Work
+    M->>C: 기관 코드 · 서비스 코드 · Parameter
+    C->>N: Reflection 기반 기관 API 호출
+    N->>S: 서비스 객체 생성 및 로그인 조건 확인
+    N->>F: Execute(ParameterList)
+    loop 단위 업무 실행
+        F->>W: Execute()
+        W-->>F: 처리 결과
+    end
+    F-->>N: Result
+    N-->>C: Result
+    C-->>M: 결과 반환
+```
+
+위 시퀀스는 상용 엔진의 실행 구조를 설명합니다. 현재 공개본은 핵심 Work 구현을 제외하여 실제 기관 로그인 및 조회를 지원하지 않습니다.
 
 <br/>
 
