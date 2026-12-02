@@ -81,7 +81,7 @@ namespace Osis.DI.Con.Nhis
 
         private string Edi_Fsp_Cmd_CommonLoginProc(string gvAuth, string gvBslcMgmtNo, string gvFirmSym, string gvUnitFirmSym, string gvYkiho)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
@@ -90,7 +90,7 @@ namespace Osis.DI.Con.Nhis
                                    string mdt_firm_sym, string mdt_unit_firm_sym, string mdt_firm_mgmt_no,
                                    string checkstr, string GV_AUTH)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
@@ -98,7 +98,7 @@ namespace Osis.DI.Con.Nhis
                                        string mdt_firm_sym, string mdt_unit_firm_sym, string mdt_firm_mgmt_no,
                                        string checkstr, string gv_auth, string ds_cond)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
@@ -106,7 +106,7 @@ namespace Osis.DI.Con.Nhis
                                      string mdt_firm_sym, string mdt_unit_firm_sym, string mdt_firm_mgmt_no,
                                      string checkstr, string gv_auth)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
@@ -114,7 +114,7 @@ namespace Osis.DI.Con.Nhis
                                            string mdt_firm_sym, string mdt_unit_firm_sym, string mdt_firm_mgmt_no,
                                            string checkstr, string gv_auth)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
@@ -124,13 +124,13 @@ namespace Osis.DI.Con.Nhis
                                            string docid, string prog_stat, string from_date, string to_date,
                                            string ds_Si4nFirmInfo)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private Dictionary<string, string> GetComInfo(string htmltext)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
     }
