@@ -34,19 +34,19 @@ namespace Osis.DI.Con.Hometax
 
         private string Get_PkcEncSsn_Value()
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         public List<object> GetCertParameters(string pkcEncSsn, string pubCKeyPath, string pvCKeyPath, string password)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private string PubcLogin_do_Cert(string logSgnt, string cert, string randomEnc)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
     }

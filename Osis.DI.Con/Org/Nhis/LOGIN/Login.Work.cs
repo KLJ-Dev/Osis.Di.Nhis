@@ -13,7 +13,7 @@ namespace Osis.DI.Con.Nhis
     {
         public void GetSignData(string certinfo, string certpw, string signdata, out string sign_msg)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
@@ -55,31 +55,31 @@ namespace Osis.DI.Con.Nhis
 
         private string Edi_BusinessSignLOGIN_Do(string ediappsessionidvalue, string signedmsg)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private Dictionary<string, string> Edi_GetFirmSym(string retrieveMainResponseText)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private void Edi_LoginChange(string firmSym, string unitFirmSym, string mdtFirmNm, string mdtFirmMgmtNo)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private Dictionary<string, object> Edi_IsFirmCompany(string firmSym, string unitFirmSym, string srchType, string mdtFirmMgmtNo, string mdtFirmNm)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private string Edi_BusinessChangeLogin(string firmSym, string unitFirmSym, string firmNm, string firmMgmtNo)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 

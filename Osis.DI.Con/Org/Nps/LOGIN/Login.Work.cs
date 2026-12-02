@@ -56,105 +56,107 @@ namespace Osis.DI.Con.Nps
 
         private static string RequiredString(Dictionary<string, object> data, string name)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
-            throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
+            string value = GetString(data, name);
+            if (string.IsNullOrWhiteSpace(value))
+                throw new InvalidOperationException("응답에 " + name + " 값이 없습니다.");
+            return value;
         }
 
         private static void RequireSuccess(Dictionary<string, object> data)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private static void CheckPasswordRequirement(Dictionary<string, object> data)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private string GetLoginCookie(string name, bool required)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private void Total_GetSignDataWithVidRandom(string certinfo, string certpw, string signdata, out string sign_msg, out string vidrandom)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         //  딱히 역할은 없는데 기본 쿠키 받아오는 용도이다.
         private string NPS_Main()
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         //  딱히 역할은 없는데 broadcastEndDate 쿠키 받아오는 용도이다.
         private string NPS_TopBanner_Do()
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private string NPS_Get_Nonce()
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private string NPS_Get_Idnum2(string idnum)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }        
 
         private string NPS_VidCheck(string idnum, string signedData, string vid, string idnum2)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private string NPS_ChkPassword_Do(string idnum, string uservid, string wediLgnCertSeCd)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         public string NPS_SignVerify_Do(string idnum, string userVid, string wediLgnCertSeCd)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private string NPS_GetOHJH0013M1List_Do(string idnum)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private string NPS_GetChangeBizList_Do(string wmonid, string clienttimeoffset, string edilatestservertime, string ediexpiresessiontime, string idnum)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private string NPS_GetChangeBizList_Do2(string wmonid, string clienttimeoffset, string edilatestservertime, string ediexpiresessiontime, string idnum, string mgmt_no)//srchContent 에서 이름으로도 할 수 있지만 그냥 관리번호로만 찾자
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         public string NPS_ChangeLogin_Do(string bplcMngNo, string branchYn)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         public string NPS_GetBplcInfo_Do(string wmonid, string broadcastenddate, string clienttimeoffset, string edilatestservertime, string ediexpiresessiontime, string startdate, string enddate, string bplcMngNo)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
     }

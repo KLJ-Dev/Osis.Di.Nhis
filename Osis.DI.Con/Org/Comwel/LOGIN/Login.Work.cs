@@ -16,7 +16,7 @@ namespace Osis.DI.Con.Comwel
 
         private void GetSignDataWithVid(string certinfo, string certpw, string signdata, string certpem, out string sign_msg, out string vid_msg)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
@@ -79,32 +79,32 @@ namespace Osis.DI.Con.Comwel
 
         public string Total_SessionCheck(string menuid, string sessionmenuid, string sessionmenu_ser)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private string Total_CertEasyLogin_Do(string signed_msg, string vid_msg,  string u_group_fg,string user_group_fg)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private string Total_PopSamudaehangList_Do(string admin_fg, string certGroupFlag, string easyLoginFlag, string hoewon_nm, string injungseo_naeyong, string injungseo_yongdo, string minwonin_fg, string npkiLoginFlag, string saeopja_drno, string user_group_fg, string user_rgno)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private string Total_Login_Do(string gita_hoewon_nm, string sdg_no, string injungseo_yongdo, string injungseo_naeyong,string saeopja_drno, string easyLoginFlag, string certGroupFlag, string user_group_fg, string hoewon_nm)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
         // HAR: certEasyLogin → (사무대행기관인 경우 session/login) → selectSession
         // IA와 accessToken은 서버의 이전 로그인 응답에서 얻은 값만 사용한다.
         private string Total_SelectSession_Do(string sessionIa, string sessionAccessToken)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
