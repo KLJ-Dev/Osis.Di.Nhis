@@ -15,15 +15,3 @@ NHIS 이외의 기관별 서비스는 기존 상용 프로그램에서 사용되
 - Osis.DI.Tools: HTTP 요청, SSV 파싱, 공통 문자열·JSON 처리 및 인증서 서명
 
 직접 호출 서비스: LOGIN, WETC_110, WETC_111. WETC_115는 WETC_111 내부에서 사용하는 상세 조회 단계이므로 유지하되 직접 호출 목록에는 표시하지 않습니다. HAR 제작, AI 기능, 타 기관 서비스, Java Adapter, Windows Service, WSS 인증 모듈은 제외했습니다.
-
-## 빌드 및 실행
-Windows / Visual Studio 2019 / .NET Framework 4.0 Targeting Pack / C# 7.3 환경을 사용합니다.
-1. `Osis.DI.Nhis.sln`을 열고 `Osis.DI.Manager`를 시작 프로젝트로 지정합니다.
-2. Debug | x86 구성에서 솔루션을 빌드합니다.
-3. F5를 누르면 NHIS 서비스 호출 화면이 표시됩니다.
-4. 서비스 선택 및 입력 화면, Parameter·Work·WorkFlow 구조를 확인합니다. 실제 기관 호출은 핵심 구현이 제외되어 동작하지 않습니다.
-
-## 검증 범위 및 공개 주의
-- 프로젝트 참조 구조 및 서비스 등록은 유지했습니다. 이번 공개 범위 축소는 소스 정적 검토 기준이며, Windows WPF/MSBuild 빌드 및 실행은 검증하지 않았습니다. 실제 인증 및 공단 조회는 핵심 구현 제외로 지원하지 않습니다.
-- 원본에 포함된 BouncyCastle.Crypto.dll (1.8.9)과 Newtonsoft.Json.dll (13.0.3)은 호환성 유지용 기존 의존성입니다. 공개 전 재배포 조건 및 라이선스 고지, 보안 업데이트와 호환성 검토가 필요합니다. 기존 .NET Framework 4.0 환경 자체도 지원 종료 상태입니다.
-- 인증서, 암호, 고객 데이터, 실제 HAR 및 운영 로그를 저장소에 추가하지 마십시오. 소스와 리소스의 공개 권한을 별도로 확인하십시오.
