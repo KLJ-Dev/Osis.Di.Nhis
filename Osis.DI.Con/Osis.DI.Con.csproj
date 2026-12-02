@@ -83,7 +83,6 @@
     <Compile Include="Org\Nhis\WETC_110\WETC_110.Parameters.cs" />
     <Compile Include="Org\Nhis\WETC_110\WETC_110.WorkFlow.cs" />
     <Compile Include="Org\Nhis\WETC_110\WETC_110.cs" />
-    <Compile Include="Org\Nhis\WETC_110\WETC_110.Query.cs" />
     <Compile Include="Org\Nhis\WETC_111\WETC_111.Work.cs" />
     <Compile Include="Org\Nhis\WETC_111\WETC_111.Parameters.cs" />
     <Compile Include="Org\Nhis\WETC_111\WETC_111.WorkFlow.cs" />
