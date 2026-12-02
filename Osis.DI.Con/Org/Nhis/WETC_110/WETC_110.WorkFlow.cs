@@ -6,21 +6,11 @@ using Osis.DI.Con.Common;
 
 namespace Osis.DI.Con.Nhis
 {
-    // 한 번 초기화한 HTTP 세션에서 목록 조회와 상세 조회가 공유하는 데이터.
-    internal sealed class NhisDocumentQueryContext
-    {
-        internal string ListResponse { get; private set; }
-        internal Dictionary<string, string> CompanyInfo { get; private set; }
-
-        internal NhisDocumentQueryContext(string listResponse, Dictionary<string, string> companyInfo)
-        {
-            ListResponse = listResponse;
-            CompanyInfo = companyInfo;
-        }
-    }
-
     public partial class WETC_110
     {
+        internal Dictionary<string, string> CompanyInfo { get; private set; }
+        internal bool InitializeAdditionalDocumentList { get; set; }
+
         private WorkFlow CreateWorkFlow()
         {
             // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
@@ -53,13 +43,6 @@ namespace Osis.DI.Con.Nhis
             if (documentList == null)
                 throw new FormatException("WETC_110 응답에 ds_list 데이터셋이 없습니다.");
             return documentList;
-        }
-
-        internal NhisDocumentQueryContext QueryDocuments(string docId, string progStat,
-            string fromDate, string toDate, bool runWetc100)
-        {
-            // 비공개 소스: 상용 업무 실행 로직은 공개 범위에서 제외하였습니다.
-            throw new NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
     }
 }
