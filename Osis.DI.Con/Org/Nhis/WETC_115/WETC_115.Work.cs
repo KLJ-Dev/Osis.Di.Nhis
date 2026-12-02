@@ -12,7 +12,7 @@ namespace Osis.DI.Con.Nhis
     {
         internal List<string> QueryDetails(NhisDocumentQueryContext context, IEnumerable<DataRow> rows)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
@@ -50,13 +50,13 @@ namespace Osis.DI.Con.Nhis
 
         private string RequestDetail(NhisDocumentQueryContext context, DataRow row)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
 
         private string Edi_MainNoXecure(string body)
         {
-            // 상용 서비스의 상세 업무 로직은 공개 범위에서 제외하였습니다.
+            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
             throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
         }
     }
