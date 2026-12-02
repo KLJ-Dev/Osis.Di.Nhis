@@ -1,0 +1,19 @@
+﻿using Osis.DI.Con.Common;
+
+namespace Osis.DI.Con.Nhis
+{
+    public partial class WETC_110
+    {
+        private WorkFlow CreateWorkFlow()
+        {
+            // 상세 업무 로직은 공개할 수 없어 생략하였습니다.
+            return new WorkFlow(input => new Result
+            {
+                orgCd = "NHIS",
+                svcCd = code,
+                success = false,
+                data = "상세 업무 로직은 공개할 수 없어 생략하였습니다."
+            });
+        }
+    }
+}

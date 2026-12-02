@@ -71,14 +71,67 @@ namespace Osis.DI.Con.Nhis
 
         private string RequestDetail(NhisDocumentQueryContext context, DataRow row)
         {
-            // 상용 프로그램의 핵심 업무 로직으로 공개 대상에서 제외했습니다.
-            throw new NotSupportedException("상용 업무 로직은 공개용 소스에서 제공하지 않습니다.");
+            // 원본 WETC_115.ExecuteForDataRow의 요청 구조를 그대로 이관.
+            // Cookie와 사업장 정보는 직전 WETC_110과 동일 AuthManager를 공유.
+            var wmon = AuthManager.GetCookieValue("WMONID");
+            var xtv = AuthManager.GetCookieValue("XTVID");
+            var sso = AuthManager.GetCookieValue("ssotoken");
+            var check = AuthManager.GetCookieValue("checkstr");
+            var company = context.CompanyInfo;
+            var auth = CompanyValue(company, "GV_AUTH");
+            var managementNo = CompanyValue(company, "GV_BSLC_MGMT_NO");
+            var firm = CompanyValue(company, "GV_FIRM_SYM");
+            var unitFirm = CompanyValue(company, "GV_UNIT_FIRM_SYM");
+            var mdt = CompanyValue(company, "GV_MDT_CHK_YN");
+            var localIp = CompanyValue(company, "GV_LOCALIP");
+
+            var gojiYearMonth = RowValue(row, "GOJI_YYYYMM");
+            var gojiSequence = RowValue(row, "GOJI_CHASU");
+            var writeSequence = RowValue(row, "WRT_CHASU");
+            var duplicateSequence = RowValue(row, "WRT_DUP_SEQ");
+            var firmSym = RowValue(row, "FIRM_SYM");
+            var unitFirmSym = RowValue(row, "UNIT_FIRM_SYM");
+            var nationalFinanceCode = RowValue(row, "NATION_FINANCE_CD");
+
+            // SSV(0x1E, 0x1F, 0x03) 형식과 원본 필드 순서를 유지한다.
+            var payload = "SSV:utf-8\u001E" +
+                "WMONID=" + wmon + "\u001E" +
+                "XTVID=" + xtv + "\u001E" +
+                "trustedNetwork=N\u001E" +
+                "nxKeyYnW=N\u001E" +
+                "astxYn=N\u001E" +
+                "_main_user_id_=\u001E" +
+                "sabun=\u001E" +
+                "ssotoken=" + sso + "\u001E" +
+                "mdt_yn=" + mdt + "\u001E" +
+                "mdt_firm_sym=" + firm + "\u001E" +
+                "mdt_unit_firm_sym=" + unitFirm + "\u001E" +
+                "mdt_firm_mgmt_no=" + managementNo + "\u001E" +
+                "checkstr=" + check + "\u001E" +
+                "lcoalIp=" + localIp + "\u001E" +
+                "fsp_action=nDefaultAction\u001E" +
+                "fsp_cmd=execute\u001E" +
+                "GV_AUTH=" + auth + "\u001E" +
+                "GV_PROG_ID=BM::BMBB_020.xfdl\u001E" +
+                "fsp_logId=all\u001E" +
+                "Dataset:ds_Detail01\u001E" +
+                "_RowType_\u001FGOJI_YYYYMM:STRING(6)\u001FGOJI_CHASU:STRING(1)\u001FWRT_CHASU:STRING(10)\u001FWRT_DUP_SEQ:STRING(2)\u001FFIRM_SYM:STRING(8)\u001FUNIT_FIRM_SYM:STRING(3)\u001FNATION_FINANCE_CD:STRING(2)\u001FGUBUN:STRING(1)\u001FDOC_ID:STRING(256)\u001FFIRM_GUBUN:STRING(256)\u001FBSLC_MGMT_NO:STRING(256)\u001FFROM_COUNT:STRING(50)\u001FTO_COUNT:STRING(50)\u001E" +
+                "N\u001F" + gojiYearMonth + "\u001F" + gojiSequence + "\u001F" + writeSequence + "\u001F" + duplicateSequence + "\u001F" + firmSym + "\u001F" + unitFirmSym + "\u001F" + nationalFinanceCode + "\u001F\u0003\u001F" + LegacyDetailFormCode + "\u001F7\u001F" + managementNo + "\u001F1\u001F5000\u001E\u001E" +
+                "Dataset:fsp_ds_cmd\u001E" +
+                "_RowType_\u001FTX_NAME:STRING(100)\u001FTYPE:STRING(10)\u001FSQL_ID:STRING(200)\u001FKEY_SQL_ID:STRING(200)\u001FKEY_INCREMENT:INT(10)\u001FCALLBACK_SQL_ID:STRING(200)\u001FINSERT_SQL_ID:STRING(200)\u001FUPDATE_SQL_ID:STRING(200)\u001FDELETE_SQL_ID:STRING(200)\u001FSAVE_FLAG_COLUMN:STRING(200)\u001FUSE_INPUT:STRING(1)\u001FUSE_ORDER:STRING(1)\u001FKEY_ZERO_LEN:INT(10)\u001FBIZ_NAME:STRING(100)\u001FPAGE_NO:INT(10)\u001FPAGE_SIZE:INT(10)\u001FREAD_ALL:STRING(1)\u001FEXEC_TYPE:STRING(2)\u001FEXEC:STRING(1)\u001FFAIL:STRING(1)\u001FFAIL_MSG:STRING(200)\u001FEXEC_CNT:INT(1)\u001FMSG:STRING(200)\u001E" +
+                "N\u001F\u0003\u001FN\u001Fedi/bm:BMBB_040S01\u001F\u001F0\u001F\u001F\u001F\u001F\u001F\u0003\u001F\u0003\u001F\u0003\u001F0\u001F\u001F\u0003\u001F\u0003\u001F\u0003\u001FB\u001F\u0003\u001F\u0003\u001F\u0003\u001F\u0003\u001F\u0003\u001E\u001E";
+
+            return Edi_MainNoXecure(payload);
         }
 
         private string Edi_MainNoXecure(string body)
         {
-            // 상용 프로그램의 핵심 업무 로직으로 공개 대상에서 제외했습니다.
-            throw new NotSupportedException("상용 업무 로직은 공개용 소스에서 제공하지 않습니다.");
+            AuthManager.HttpsTool.Url = "https://edi.nhis.or.kr/webedi/MainNoXecure?INPUT_CONTENT=SSV&charset=UTF-8";
+            AuthManager.HttpsTool.Body = body;
+            AuthManager.HttpsTool.Header.Add("User-Agent", NhisSettings.UserAgent);
+            AuthManager.HttpsTool.Header.Add("Accept", "application/xml, application/xhtml+xml, */*");
+            AuthManager.HttpsTool.Header.Add("Content-Type", "text/html");
+            return AuthManager.HttpsTool.Send();
         }
     }
 }

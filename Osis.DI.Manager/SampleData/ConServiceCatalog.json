@@ -1,5 +1,97 @@
 [
   {
+    "Org": "COMWEL",
+    "Code": "LOGIN",
+    "Inputs": [
+      {
+        "Name": "appCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "orgCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "svcCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "CERTINFO",
+        "Group": "로그인",
+        "Required": true,
+        "Evidence": "Login.Parameters.cs"
+      },
+      {
+        "Name": "CERTPW",
+        "Group": "로그인",
+        "Required": true,
+        "Evidence": "Login.Parameters.cs"
+      },
+      {
+        "Name": "ID_NUM",
+        "Group": "로그인",
+        "Required": true,
+        "Evidence": "Login.Parameters.cs"
+      },
+      {
+        "Name": "U_GROUP_FG",
+        "Group": "로그인",
+        "Required": true,
+        "Evidence": "Login.Parameters.cs"
+      },
+      {
+        "Name": "USER_GROUP_FG",
+        "Group": "로그인",
+        "Required": true,
+        "Evidence": "Login.Parameters.cs"
+      }
+    ],
+    "Outputs": []
+  },
+  {
+    "Org": "HOMETAX",
+    "Code": "LOGIN",
+    "Inputs": [
+      {
+        "Name": "appCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "orgCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "svcCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "CERTINFO",
+        "Group": "로그인",
+        "Required": true,
+        "Evidence": "Login.Parameters.cs"
+      },
+      {
+        "Name": "CERTPW",
+        "Group": "로그인",
+        "Required": true,
+        "Evidence": "Login.Parameters.cs"
+      }
+    ],
+    "Outputs": []
+  },
+  {
     "Org": "NHIS",
     "Code": "LOGIN",
     "Inputs": [
@@ -157,5 +249,85 @@
         "Fields": []
       }
     ]
+  },
+  {
+    "Org": "NHIS",
+    "Code": "WETC_115",
+    "Inputs": [
+      {
+        "Name": "appCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "orgCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "svcCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      }
+    ],
+    "Outputs": []
+  },
+  {
+    "Org": "NPS",
+    "Code": "LOGIN",
+    "Inputs": [
+      {
+        "Name": "appCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "orgCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "svcCd",
+        "Group": "공통",
+        "Required": true,
+        "Evidence": "BaseParameters"
+      },
+      {
+        "Name": "CERTINFO",
+        "Group": "로그인",
+        "Required": true,
+        "Evidence": "Login.Parameters.cs"
+      },
+      {
+        "Name": "CERTPW",
+        "Group": "로그인",
+        "Required": true,
+        "Evidence": "Login.Parameters.cs"
+      },
+      {
+        "Name": "ID_NUM",
+        "Group": "로그인",
+        "Required": true,
+        "Evidence": "Login.Parameters.cs"
+      },
+      {
+        "Name": "MDT_FIRM_MGMT_NO",
+        "Group": "로그인",
+        "Required": false,
+        "Evidence": "Login.Parameters.cs"
+      },
+      {
+        "Name": "MDT_FIRM_NM",
+        "Group": "로그인",
+        "Required": false,
+        "Evidence": "Login.Parameters.cs"
+      }
+    ],
+    "Outputs": []
   }
 ]

@@ -1,0 +1,95 @@
+﻿<UserControl x:Class="Osis.DI.Manager.Workspace.ServiceWorkspaceControl" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="#EAF0F7" FontFamily="Malgun Gothic" FontSize="12">
+  <UserControl.Resources>
+    <SolidColorBrush x:Key="Accent" Color="#2A65D7" />
+    <Style x:Key="SectionText" TargetType="TextBlock"><Setter Property="FontWeight" Value="Bold"/><Setter Property="FontSize" Value="13"/><Setter Property="Foreground" Value="#20334F"/></Style>
+    <Style x:Key="HintText" TargetType="TextBlock"><Setter Property="Foreground" Value="#728299"/><Setter Property="FontSize" Value="11"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style x:Key="FlatButton" TargetType="Button"><Setter Property="Background" Value="#F7F9FC"/><Setter Property="Foreground" Value="#294360"/><Setter Property="BorderBrush" Value="#D2DCEB"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="10,7"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,6,0"/></Style>
+    <Style x:Key="ActionButton" TargetType="Button" BasedOn="{StaticResource FlatButton}"><Setter Property="Background" Value="#2767D6"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#2767D6"/><Setter Property="FontWeight" Value="Bold"/></Style>
+    <Style x:Key="PanelBorder" TargetType="Border"><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#D7DFEB"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="7"/></Style>
+    <Style x:Key="TinyState" TargetType="TextBlock"><Setter Property="FontSize" Value="11"/><Setter Property="HorizontalAlignment" Value="Center"/><Setter Property="TextAlignment" Value="Center"/><Setter Property="Foreground" Value="#62748A"/></Style>
+  </UserControl.Resources>
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="#12223A" Padding="17,11">
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Border Width="31" Height="31" Background="#2C6DDE" CornerRadius="8" Margin="0,0,12,0"><TextBlock Text="◇" Foreground="White" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel><TextBlock Text="OSIS.DI.Manager" FontWeight="Bold" FontSize="18" Foreground="White"/><TextBlock Text="HAR SERVICE BUILDER · 서비스 개발/검토" FontSize="10" Foreground="#A9BCD3"/></StackPanel></StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button Content="새로고침" Click="Reload_Click" Style="{StaticResource FlatButton}"/></StackPanel>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Background="#DCE6F2" Padding="12,6"><StackPanel Orientation="Horizontal"><TextBlock Text="OSIS.DI.Manager  ·  .NET Framework 4.0" Foreground="#516780"/><TextBlock Text="   |   "/><TextBlock x:Name="FooterText" Text="서비스 선택 대기" Foreground="#516780"/></StackPanel></Border>
+    <Grid Margin="10"><Grid.ColumnDefinitions><ColumnDefinition Width="286" MinWidth="190"/><ColumnDefinition Width="6"/><ColumnDefinition Width="*" MinWidth="350"/><ColumnDefinition Width="6"/><ColumnDefinition Width="450" MinWidth="345"/></Grid.ColumnDefinitions>
+      <!-- 좌측: 기관 / 서비스 트리 -->
+      <Border Grid.Column="0" Background="#F8FAFF" Style="{StaticResource PanelBorder}">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Margin="14,13,14,11">
+            <TextBlock Text="SERVICE EXPLORER" Foreground="#4877B0" FontSize="10" FontWeight="Bold"/>
+            <TextBlock Text="기관별 서비스" Style="{StaticResource SectionText}" Margin="0,3,0,12"/>
+            <TextBox x:Name="SearchBox" Height="31" TextChanged="Search_TextChanged" ToolTip="기관명 또는 서비스 코드 검색" Padding="7,5" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0"><Button Content="전체 펼치기" Click="Expand_Click" Style="{StaticResource FlatButton}" Padding="7,4"/><Button Content="모두 접기" Click="Collapse_Click" Style="{StaticResource FlatButton}" Padding="7,4" Margin="0"/></StackPanel>
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Bottom" Margin="12,10,6,12">
+            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><Button Grid.Column="0" Content="+ 서비스 만들기" Click="NewService_Click" Style="{StaticResource ActionButton}"/><Button Grid.Column="1" Content="서비스 수정" Click="EditService_Click" Style="{StaticResource FlatButton}" Margin="0"/></Grid>
+            <TextBlock Text="만들기·수정에서 HAR과 스크린샷 등록" Style="{StaticResource HintText}" Margin="2,7,0,0"/>
+            <TextBlock x:Name="TreeStatus" Text="서비스 목록 준비 중" Style="{StaticResource HintText}" Margin="2,4,0,0"/>
+          </StackPanel>
+          <TreeView x:Name="ServiceTree" Margin="8,0,8,0" Background="Transparent" BorderThickness="0" SelectedItemChanged="ServiceTree_SelectedItemChanged" />
+        </DockPanel>
+      </Border>
+      <GridSplitter Grid.Column="1" Width="6" Background="Transparent" HorizontalAlignment="Stretch"/>
+      <!-- 중앙: 비어있는 WPF View / 생성된 UserControl -->
+      <Border Grid.Column="2" Style="{StaticResource PanelBorder}" >
+        <DockPanel>
+          <Grid DockPanel.Dock="Top" Margin="15,12,15,11"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="WPF 화면 미리보기" Style="{StaticResource SectionText}"/><TextBlock x:Name="SelectedSummary" Text="서비스를 선택하세요" Style="{StaticResource HintText}" Margin="0,3,0,0"/></StackPanel><Button Grid.Column="1" Content="화면 크게 보기" Click="FullPreview_Click" Style="{StaticResource FlatButton}" Margin="0"/></Grid>
+          <Border DockPanel.Dock="Bottom" Background="#F5F8FC" BorderBrush="#E1E8F0" BorderThickness="0,1,0,0" Padding="12,7"><TextBlock x:Name="PreviewStatus" Text="VIEW 없음 · 초기 작업공간" Style="{StaticResource HintText}"/></Border>
+          <TabControl x:Name="PreviewTabs" Margin="8,0,8,8">
+            <TabItem Header="생성된 WPF View">
+              <Grid Background="#F8FBFF"><ContentControl x:Name="PreviewHost"/><StackPanel x:Name="PreviewEmpty" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="400"><TextBlock x:Name="EmptyText" Text="" Visibility="Collapsed"/></StackPanel></Grid>
+            </TabItem>
+            <TabItem Header="원본 스크린샷"><Grid Background="#F4F7FB"><ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"><Image x:Name="ScreenshotImage" Stretch="Uniform" Margin="8"/></ScrollViewer><TextBlock x:Name="ScreenshotEmpty" Text="스크린샷이 등록되지 않았습니다." Foreground="#72849B" HorizontalAlignment="Center" VerticalAlignment="Center"/></Grid></TabItem>
+          </TabControl>
+        </DockPanel>
+      </Border>
+      <GridSplitter Grid.Column="3" Width="6" Background="Transparent" HorizontalAlignment="Stretch" />
+      <!-- 우측: 서비스 상태 · Parameter/Dataset · 코드 및 실제 경로 -->
+      <Border Grid.Column="4" Style="{StaticResource PanelBorder}">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top">
+            <StackPanel Margin="15,12,15,12"><TextBlock Text="SERVICE INSPECTOR" Foreground="#4877B0" FontSize="10" FontWeight="Bold"/><TextBlock Text="서비스 구성 정보" Style="{StaticResource SectionText}" Margin="0,3,0,0"/></StackPanel>
+            <Border Background="#18395E" Padding="12,12"><StackPanel>
+              <Button Content="제작" Click="Build_Click" Style="{StaticResource ActionButton}" />
+              <CheckBox x:Name="DraftApprovalCheck" Content="코드 및 화면 초안을 검토했습니다" Foreground="White" FontSize="10" Margin="0,6,0,0" Checked="DraftApprovalChanged" Unchecked="DraftApprovalChanged" />
+              <Button x:Name="SaveDraftButton" Content="검토한 초안 저장" Click="SaveDraft_Click" IsEnabled="False" Style="{StaticResource FlatButton}" Margin="0,9,0,0"/>
+              <TextBlock x:Name="BuildHelp" Text="제작할 서비스를 선택하세요." Foreground="#CAD8E8" FontSize="10" TextWrapping="Wrap" Margin="0,7,0,0"/>
+            </StackPanel></Border>
+          </StackPanel>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="12,12,12,15">
+            <Border BorderBrush="#D9E3EF" BorderThickness="1" CornerRadius="6" Padding="11"><StackPanel>
+              <TextBlock Text="SELECTED SERVICE" Foreground="#4675B3" FontSize="10" FontWeight="Bold"/>
+              <TextBlock x:Name="ServiceNameText" Text="선택된 서비스 없음" FontSize="19" FontWeight="Bold" Foreground="#203450" Margin="0,5,0,1"/>
+              <TextBlock x:Name="ServiceDetailText" Text="기관 / 서비스 정보" Style="{StaticResource HintText}" Margin="0,0,0,12"/>
+              <UniformGrid Columns="5" Margin="0,0,0,7">
+                <StackPanel Margin="2"><Border Background="#EFF5FC" Padding="8"><TextBlock x:Name="StateService" Text="○" FontSize="19" HorizontalAlignment="Center" Foreground="#8796A9"/></Border><TextBlock Text="Service" Style="{StaticResource TinyState}"/></StackPanel>
+                <StackPanel Margin="2"><Border Background="#EFF5FC" Padding="8"><TextBlock x:Name="StateParameter" Text="○" FontSize="19" HorizontalAlignment="Center" Foreground="#8796A9"/></Border><TextBlock Text="Parameter" Style="{StaticResource TinyState}"/></StackPanel>
+                <StackPanel Margin="2"><Border Background="#EFF5FC" Padding="8"><TextBlock x:Name="StateWork" Text="○" FontSize="19" HorizontalAlignment="Center" Foreground="#8796A9"/></Border><TextBlock Text="Work" Style="{StaticResource TinyState}"/></StackPanel>
+                <StackPanel Margin="2"><Border Background="#EFF5FC" Padding="8"><TextBlock x:Name="StateFlow" Text="○" FontSize="19" HorizontalAlignment="Center" Foreground="#8796A9"/></Border><TextBlock Text="Workflow" Style="{StaticResource TinyState}"/></StackPanel>
+                <StackPanel Margin="2"><Border Background="#EFF5FC" Padding="8"><TextBlock x:Name="StateView" Text="○" FontSize="19" HorizontalAlignment="Center" Foreground="#8796A9"/></Border><TextBlock Text="View" Style="{StaticResource TinyState}"/></StackPanel>
+              </UniformGrid>
+              <TextBlock Text="✓ 파일/정의 확인 (동작 검증 아님)     ○ 미생성     · 생성 코드는 초안" Style="{StaticResource HintText}"/>
+            </StackPanel></Border>
+            <TextBlock Text="자료 및 생성 상태" Style="{StaticResource SectionText}" Margin="2,15,0,5"/>
+            <TextBlock x:Name="AssetsText" Text="HAR 없음 · 스크린샷 0장" Style="{StaticResource HintText}"/>
+            <ProgressBar x:Name="EvidenceProgress" Height="5" Maximum="4" Margin="0,8,0,8" />
+            <GroupBox Header="출력 Parameter · Dataset별" Margin="0,0,0,8"><StackPanel x:Name="OutputPanel" Margin="8,5"><TextBlock Text="HAR 분석 후 Dataset 구분" Style="{StaticResource HintText}"/></StackPanel></GroupBox>
+            <GroupBox Header="입력 Parameter · 기본 / 로그인 / 업무" Margin="0,8,0,8"><StackPanel x:Name="InputPanel" Margin="8,5" ><TextBlock Text="선택된 서비스 없음" Style="{StaticResource HintText}"/></StackPanel></GroupBox>
+            <TextBlock x:Name="ParameterPathText" Style="{StaticResource HintText}" TextWrapping="Wrap" />
+            <Button Content="Parameter 코드 크게 보기" Tag="Parameter" Click="OpenCode_Click" />
+            <GroupBox Header="Work 생성 내역" Margin="0,0,0,8"><StackPanel Margin="8,6"><TextBlock x:Name="WorkSummary" Text="미생성" Style="{StaticResource HintText}"/><TextBlock Text="파일 경로" FontWeight="Bold" Foreground="#54708D" FontSize="10" Margin="0,8,0,2"/><TextBlock x:Name="WorkPathText" Text="미선택" TextWrapping="Wrap" FontFamily="Consolas" FontSize="10" Foreground="#3E516B"/><Button Content="Work 전체 코드 크게 보기" Tag="Work" Click="OpenCode_Click" Style="{StaticResource FlatButton}" HorizontalAlignment="Right" Margin="0,8,0,0"/></StackPanel></GroupBox>
+            <GroupBox Header="WorkFlow 생성 내역" Margin="0,0,0,8"><StackPanel Margin="8,6"><TextBlock x:Name="FlowSummary" Text="미생성" Style="{StaticResource HintText}"/><TextBlock Text="파일 경로" FontWeight="Bold" Foreground="#54708D" FontSize="10" Margin="0,8,0,2"/><TextBlock x:Name="FlowPathText" Text="미선택" TextWrapping="Wrap" FontFamily="Consolas" FontSize="10" Foreground="#3E516B"/><Button Content="WorkFlow 전체 코드 크게 보기" Tag="Workflow" Click="OpenCode_Click" Style="{StaticResource FlatButton}" HorizontalAlignment="Right" Margin="0,8,0,0"/></StackPanel></GroupBox>
+            <GroupBox Header="서비스 클래스" Margin="0,0,0,8"><StackPanel Margin="8,6"><TextBlock x:Name="ServicePathText" Text="미선택" TextWrapping="Wrap" FontFamily="Consolas" FontSize="10" Foreground="#3E516B"/><Button Content="서비스 클래스 전체 코드 크게 보기" Tag="Service" Click="OpenCode_Click" Style="{StaticResource FlatButton}" HorizontalAlignment="Right" Margin="0,8,0,0"/></StackPanel></GroupBox>
+            <GroupBox Header="WPF View / XAML" Margin="0,0,0,8"><StackPanel Margin="8,6"><TextBlock x:Name="ViewPathText" Text="미선택" TextWrapping="Wrap" FontFamily="Consolas" FontSize="10" Foreground="#3E516B"/><Button Content="XAML 크게 보기" Tag="View" Click="OpenCode_Click" Style="{StaticResource FlatButton}" HorizontalAlignment="Right" Margin="0,8,0,0"/></StackPanel></GroupBox>
+            <TextBlock Text="생성된 Work/WorkFlow는 실행되지 않는 검토용 초안입니다. 화면은 HAR에서 확인한 필드로 구성됩니다." Style="{StaticResource HintText}" Margin="4,5,0,0"/>
+          </StackPanel></ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </DockPanel>
+</UserControl>

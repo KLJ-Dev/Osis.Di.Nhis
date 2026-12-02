@@ -1,5 +1,5 @@
-<?xml version='1.0' encoding='utf-8'?>
-<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="15.0">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -12,7 +12,6 @@
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>false</Deterministic>
-    <LangVersion>7.3</LangVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -33,7 +32,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
     <DebugSymbols>true</DebugSymbols>
-    <OutputPath>bin\x86\Debug\</OutputPath>
+    <OutputPath>..\prg\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <DebugType>full</DebugType>
     <PlatformTarget>x86</PlatformTarget>
@@ -53,6 +52,11 @@
     <Reference Include="BouncyCastle.Crypto">
       <HintPath>Sign\BouncyCastle.Crypto.dll</HintPath>
     </Reference>
+    <Reference Include="ClearScript, Version=5.4.3.0, Culture=neutral, PublicKeyToken=935d0c957da47c73, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Sign\ClearScript\ClearScript.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="Newtonsoft.Json, Version=13.0.1.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -60,8 +64,11 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.Security" />
+    <Reference Include="System.ServiceProcess" />
     <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -72,11 +79,74 @@
     <Compile Include="Https\CookieTool.cs" />
     <Compile Include="Https\Headers.cs" />
     <Compile Include="Https\HttpsTool.cs" />
+    <Compile Include="Jar\Adapter_Jar.cs" />
+    <Compile Include="Jar\Adapter_Jar_분리이전.cs" />
+    <Compile Include="Jar\Command.cs" />
     <Compile Include="Json\JsonTool.cs" />
     <Compile Include="Lang\LangTool.cs" />
+    <Compile Include="NamedPipe\NamedPipeClient.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Sign\ClearScript\CSWrapper.cs" />
+    <Compile Include="Sign\SignParser.cs" />
     <Compile Include="Sign\SignTool.cs" />
+    <Compile Include="Sign\LoginSignTool.cs" />
+    <Compile Include="Sign\VidCreater.cs" />
     <Compile Include="SSV\SsvCsvHelper.cs" />
+    <Compile Include="Tcp\TcpClients.cs" />
+    <Compile Include="Tcp\TcpClients_Jar.cs" />
+    <Compile Include="Tcp\TcpServer.cs" />
+    <Compile Include="Tool.cs" />
+    <Compile Include="WindowService\Adapter_Con.cs" />
+    <Compile Include="WindowService\WindowsService_Program.cs" />
+    <Compile Include="WindowService\WindowsService_Checker.cs" />
+    <Compile Include="WindowService\WindowsService_ChkrTcpServer.cs" />
+    <Compile Include="WindowService\WindowsService_LogWriter.cs" />
+    <Compile Include="WindowService\WindowsService_Service.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="WindowService\WindowsService_Service.Designer.cs">
+      <DependentUpon>WindowsService_Service.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Wss\AnysignCert\Cert\CertForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Wss\AnysignCert\Cert\CertForm.Designer.cs">
+      <DependentUpon>CertForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Wss\AnysignCert\Cert\Common\Wss\Comwel\WssCmds.cs" />
+    <Compile Include="Wss\AnysignCert\Cert\Common\Wss\Comwel\WssElevator.cs" />
+    <Compile Include="Wss\AnysignCert\Cert\Common\Wss\Comwel\WssHandler.cs" />
+    <Compile Include="Wss\AnysignCert\Cert\Common\Wss\Nhis\WssCmds.cs" />
+    <Compile Include="Wss\AnysignCert\Cert\Common\Wss\Nhis\WssElevator.cs" />
+    <Compile Include="Wss\AnysignCert\Cert\Common\Wss\Nhis\WssHandler.cs" />
+    <Compile Include="Wss\AnysignCert\Cert\Engine\Interface\IEngine.cs" />
+    <Compile Include="Wss\AnysignCert\Cert\Engine\WithWss\Comwel\Engine.cs" />
+    <Compile Include="Wss\AnysignCert\Cert\Engine\WithWss\Nhis\Engine.cs" />
+    <Compile Include="Wss\AnysignCert\Cert\PfxPasswordForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Wss\AnysignCert\Cert\PfxPasswordForm.Designer.cs">
+      <DependentUpon>PfxPasswordForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Wss\WssClient.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Wss\AnysignCert\Cert\CertForm.resx">
+      <DependentUpon>CertForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Wss\AnysignCert\Cert\PfxPasswordForm.resx">
+      <DependentUpon>PfxPasswordForm.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="NamedPipe\Readme.txt" />
+    <Content Include="Tcp\Readme.txt" />
+    <Content Include="WindowService\Readme.txt" />
+    <Content Include="Wss\AnysignCert\Cert\img\icon_harddisk.png" />
+    <Content Include="Wss\AnysignCert\Cert\img\icon_localdisk.png" />
+    <Content Include="Wss\AnysignCert\Cert\img\icon_phone.png" />
+    <Content Include="Wss\AnysignCert\Cert\img\osis_banner.png" />
+    <Content Include="Wss\Readme.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

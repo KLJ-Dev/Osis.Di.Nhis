@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="15.0">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -13,7 +13,6 @@
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
     <Deterministic>true</Deterministic>
-    <LangVersion>7.3</LangVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -36,7 +35,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
     <DebugSymbols>true</DebugSymbols>
-    <OutputPath>bin\x86\Debug\</OutputPath>
+    <OutputPath>..\prg\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <DebugType>full</DebugType>
     <PlatformTarget>x86</PlatformTarget>
@@ -113,15 +112,22 @@
   <ItemGroup>
     <Page Include="MainWindow.xaml" />
     <Compile Include="MainWindow.xaml.cs" />
+    <Compile Include="Workspace\DraftGenerator.cs" />
+    <Compile Include="Workspace\HarDraftAnalyzer.cs" />
+    <Compile Include="Workspace\ServiceDraftEditor.cs" />
     <Compile Include="Workspace\ServiceModels.cs" />
-    <Page Include="Workspace\ServiceCallControl.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Compile Include="Workspace\ServiceCallControl.xaml.cs">
-      <DependentUpon>ServiceCallControl.xaml</DependentUpon>
-    </Compile>
-    <Content Include="SampleData\ConServiceCatalog.json">
+    <Page Include="Workspace\ServiceCallControl.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="Workspace\ServiceCallControl.xaml.cs"><DependentUpon>ServiceCallControl.xaml</DependentUpon></Compile>
+    <Page Include="Workspace\ServiceWorkspaceControl.xaml" />
+    <Compile Include="Workspace\ServiceWorkspaceControl.xaml.cs" />
+    <Content Include="SampleData\ConServiceCatalog.json"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="SampleData\COMWEL_WL0502_Synthetic.har">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SampleData\TestCapture_01.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SampleData\TestCapture_02.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

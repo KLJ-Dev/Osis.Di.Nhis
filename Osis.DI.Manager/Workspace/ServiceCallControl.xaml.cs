@@ -209,7 +209,6 @@ namespace Osis.DI.Manager.Workspace
             {
                 if (inputRows.Any(row => String.Equals(row.Name, definition.Name, StringComparison.OrdinalIgnoreCase))) continue;
                 var value = definition.DefaultValue;
-                if (Normalize(definition.Name) == "APPCD") value = "OSIS.DI.NHIS";
                 if (Normalize(definition.Name) == "ORGCD") value = record.Org;
                 if (Normalize(definition.Name) == "SVCCD") value = record.Code;
                 inputRows.Add(new InputRow { Name = definition.Name, Group = group, Required = definition.Required,
@@ -239,7 +238,7 @@ namespace Osis.DI.Manager.Workspace
         }
         private static string OrgName(string org)
         {
-            return "국민건강보험공단";
+            switch (org.ToUpperInvariant()) { case "NHIS": return "건강보험공단"; case "NPS": return "국민연금공단"; case "COMWEL": return "근로복지공단"; case "HOMETAX": return "홈택스"; default: return org; }
         }
         private static string ServiceName(ServiceRecord r)
         {
@@ -247,6 +246,7 @@ namespace Osis.DI.Manager.Workspace
             if (r.Org == "NHIS" && r.Code == "WETC_110") return "받은문서 목록 조회";
             if (r.Org == "NHIS" && r.Code == "WETC_111") return "가입자 고지 상세조회";
             if (r.Org == "NHIS" && r.Code == "WETC_115") return "문서별 고지 상세조회";
+            if (r.Org == "COMWEL" && r.Code == "WL0502") return "보험료 조회 (HAR 초안)";
             return "서비스명 미확인";
         }
         private void Reload_Click(object sender, RoutedEventArgs e) { Reload(); }
@@ -257,7 +257,7 @@ namespace Osis.DI.Manager.Workspace
             {
                 string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SampleData", "ConServiceCatalog.json");
                 var catalog = new JavaScriptSerializer().Deserialize<List<StoredRecord>>(File.ReadAllText(path));
-                foreach (var r in catalog.Where(x => x.Org == "NHIS")) records.Add(new ServiceRecord { Org=r.Org, Code=r.Code, Inputs=r.Inputs ?? new List<ParameterInfo>(), Outputs=r.Outputs ?? new List<DatasetInfo>(), ConRegistered=true });
+                foreach (var r in catalog) records.Add(new ServiceRecord { Org=r.Org, Code=r.Code, Inputs=r.Inputs ?? new List<ParameterInfo>(), Outputs=r.Outputs ?? new List<DatasetInfo>(), ConRegistered=true });
             }
             catch (Exception ex) { catalogWarning = "Con 정의 목록 로드 실패: " + ex.GetType().Name; }
             try
@@ -265,7 +265,7 @@ namespace Osis.DI.Manager.Workspace
                 var registered = Con.Api.GetOrgSvcDic();
                 var catalog = records.ToList();
                 records.Clear();
-                foreach (var org in registered.Where(x => x.Key == "NHIS"))
+                foreach (var org in registered)
                     foreach (var code in org.Value)
                     {
                         var record = catalog.FirstOrDefault(x => x.Org == org.Key && x.Code == code)
@@ -284,7 +284,7 @@ namespace Osis.DI.Manager.Workspace
             {
                 uiServiceTree.Items.Clear();
                 string q=uiSearchBox.Text.Trim();
-                foreach (string org in new[] { "NHIS" })
+                foreach (string org in new[]{"NHIS","NPS","COMWEL","HOMETAX"}.Concat(records.Select(x=>x.Org)).Distinct())
                 {
                     var matches=records.Where(x=>x.Org==org && (x.Code.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0 || org.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0 || OrgName(org).Contains(q))).OrderBy(x=>x.Code).ToList();
                     if (matches.Count==0 && q.Length>0) continue;
@@ -302,7 +302,7 @@ namespace Osis.DI.Manager.Workspace
             uiOrgText.Text=uiCodeText.Text=uiNameText.Text="-"; uiResultText.Text="대기"; uiResultText.Foreground=Brushes.SlateGray; uiDatasetCount.Text=uiElapsedText.Text="-";
             uiInputGrid.ItemsSource=null; uiOutputTree.Items.Clear(); uiLogBox.Clear();
             if(catalogWarning!=null) Log(catalogWarning);
-            uiFooter.Text="NHIS 서비스를 선택하세요.";
+            uiFooter.Text="기관과 서비스를 선택하세요.";
         }
         private void Tree_Changed(object sender, RoutedPropertyChangedEventArgs<object> e)
         {

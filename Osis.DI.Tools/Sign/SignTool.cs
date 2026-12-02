@@ -776,6 +776,28 @@ namespace Osis.DI.Tools.Sign
             return SignDataCmsWithPfx(pfxPath, pfxPassword, dataBytes, "DER");
         }
 
+        public static byte[] SignDataCmsWithPfx_comwel(string pfxPath, string pfxPassword, string data)
+        {
+            if (data == null)
+                throw new ArgumentNullException(nameof(data));
+
+            byte[] dataBytes;
+
+            // data가 HEX 문자열인지 확인
+            if (System.Text.RegularExpressions.Regex.IsMatch(data, @"\A[0-9A-Fa-f]+\z") && data.Length % 2 == 0)
+            {
+                // HEX → byte[]
+                dataBytes = Org.BouncyCastle.Utilities.Encoders.Hex.Decode(data);
+            }
+            else
+            {
+                // UTF-8 → byte[]
+                dataBytes = Encoding.UTF8.GetBytes(data);
+            }
+
+            return SignDataCmsWithPfx_comwel(pfxPath, pfxPassword, dataBytes);
+        }
+
         public static byte[] SignDataCmsWithPfx(string pfxPath, string pfxPassword, byte[] data, string encoding)
         {
             // 1) PFX 로드 → cert + privKey
@@ -837,6 +859,164 @@ namespace Osis.DI.Tools.Sign
             return signed.GetEncoded(encoding);
         }
         
+        public static byte[] SignDataCmsWithPfx_comwel(string pfxPath, string pfxPassword, byte[] data)
+        {
+            if (data == null)
+                throw new ArgumentNullException(nameof(data));
+
+            // 1) PFX 로드
+            Pkcs12Store store;
+            using (var fs = File.OpenRead(pfxPath))
+                store = new Pkcs12Store(fs, (pfxPassword ?? "").ToCharArray());
+
+            string alias = null;
+            foreach (string a in store.Aliases)
+                if (store.IsKeyEntry(a)) { alias = a; break; }
+            if (alias == null) throw new Exception("PFX에서 키 엔트리를 찾지 못했습니다.");
+
+            AsymmetricKeyEntry keyEntry = store.GetKey(alias);
+            X509CertificateEntry certEntry = store.GetCertificate(alias);
+            var privKey = keyEntry.Key;
+            var bcCert = certEntry.Certificate;
+
+            // 2) SignedData 생성기
+            var gen = new CmsSignedDataGenerator();
+
+            // SHA1withRSA
+            var sigFactory = new Asn1SignatureFactory("SHA1withRSA", privKey);
+
+            // 기본 SignedAttributes(content-type, message-digest 포함)
+            var signerInfoBuilder = new SignerInfoGeneratorBuilder();
+            var signerInfo = signerInfoBuilder.Build(sigFactory, bcCert);
+            gen.AddSignerInfoGenerator(signerInfo);
+
+            // 인증서 포함
+            var certs = new System.Collections.ArrayList { bcCert };
+            var certStore = X509StoreFactory.Create(
+                "CERTIFICATE/COLLECTION",
+                new X509CollectionStoreParameters(certs));
+            gen.AddCertificates(certStore);
+
+            // 3) Encapsulated CMS (원문 포함)
+            var cmsData = new CmsProcessableByteArray(data);
+            var signed = gen.Generate(cmsData, encapsulate: true);
+
+            // 4) DER 인코딩
+            return signed.GetEncoded("DER");
+        }
+
+        //  signedAttrs 없는 버전 -> Comwel
+        public static byte[] SignDataCms_NoAttrs(string certDerPath, string keyPath, string keyPassword, string data)
+        {
+            if (data == null)
+                throw new ArgumentNullException(nameof(data));
+
+            byte[] dataBytes;
+            if (System.Text.RegularExpressions.Regex.IsMatch(data, @"\A[0-9A-Fa-f]+\z") && data.Length % 2 == 0)
+                dataBytes = Org.BouncyCastle.Utilities.Encoders.Hex.Decode(data);
+            else
+                dataBytes = Encoding.UTF8.GetBytes(data);
+
+            return SignDataCms_NoAttrs(certDerPath, keyPath, keyPassword, dataBytes, "DER");
+        }
+
+        public static byte[] SignDataCms_NoAttrs(string certDerPath, string keyPath, string keyPassword, byte[] data, string encoding)
+        {
+            string enc = string.IsNullOrWhiteSpace(encoding) ? "DER" : encoding;
+
+            // 1) 인증서/개인키
+            var bcCert = new Org.BouncyCastle.X509.X509CertificateParser()
+                .ReadCertificate(System.IO.File.ReadAllBytes(certDerPath));
+            var privKey = GetPrivateKey(keyPath, keyPassword);
+
+            // 2) 서명 알고리즘(OID 매핑 준비)
+            string sigAlg = ResolveSignatureAlgorithm(privKey); // 예: "SHA256withRSA", "SHA256withECDSA"
+
+            Org.BouncyCastle.Asn1.DerObjectIdentifier digestOid;
+            Org.BouncyCastle.Asn1.DerObjectIdentifier sigOid;
+
+            bool isRsa = privKey is Org.BouncyCastle.Crypto.Parameters.RsaKeyParameters;
+
+            if (sigAlg.IndexOf("SHA256", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                digestOid = Org.BouncyCastle.Asn1.Nist.NistObjectIdentifiers.IdSha256; // 2.16.840.1.101.3.4.2.1
+                sigOid = isRsa
+                    ? Org.BouncyCastle.Asn1.Pkcs.PkcsObjectIdentifiers.Sha256WithRsaEncryption // 1.2.840.113549.1.1.11
+                    : Org.BouncyCastle.Asn1.X9.X9ObjectIdentifiers.ECDsaWithSha256;            // 1.2.840.10045.4.3.2
+            }
+            else if (sigAlg.IndexOf("SHA1", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                digestOid = Org.BouncyCastle.Asn1.Oiw.OiwObjectIdentifiers.IdSha1;             // 1.3.14.3.2.26
+                sigOid = isRsa
+                    ? Org.BouncyCastle.Asn1.Pkcs.PkcsObjectIdentifiers.Sha1WithRsaEncryption   // 1.2.840.113549.1.1.5
+                    : Org.BouncyCastle.Asn1.X9.X9ObjectIdentifiers.ECDsaWithSha1;              // 1.2.840.10045.4.1
+            }
+            else
+            {
+                throw new NotSupportedException($"지원하지 않는 해시: {sigAlg}");
+            }
+
+            // 3) 실제 서명 (속성 없이 원문에 직접 서명)
+            var signer = Org.BouncyCastle.Security.SignerUtilities.GetSigner(sigAlg);
+            signer.Init(true, privKey);
+            signer.BlockUpdate(data, 0, data.Length);
+            byte[] signature = signer.GenerateSignature();
+
+            // 4) AlgorithmIdentifier들
+            var digAlgId = new Org.BouncyCastle.Asn1.X509.AlgorithmIdentifier(
+                digestOid, Org.BouncyCastle.Asn1.DerNull.Instance);
+
+            var sigAlgId = new Org.BouncyCastle.Asn1.X509.AlgorithmIdentifier(
+                sigOid, isRsa ? Org.BouncyCastle.Asn1.DerNull.Instance : null); // ECDSA는 보통 파라미터 생략
+
+            // 5) SignerIdentifier (issuerAndSerialNumber)
+            var sid = new Org.BouncyCastle.Asn1.Cms.IssuerAndSerialNumber(
+                bcCert.IssuerDN, bcCert.SerialNumber);
+
+            // 6) 여기서 **SignerInfo 클래스를 쓰지 않고** 직접 SEQUENCE 구성
+            //    SignerInfo ::= SEQUENCE {
+            //        version CMSVersion (1),
+            //        sid SignerIdentifier (issuerAndSerialNumber),
+            //        digestAlgorithm AlgorithmIdentifier,
+            //        signatureAlgorithm AlgorithmIdentifier,
+            //        signature OCTET STRING
+            //    }
+            var siVec = new Org.BouncyCastle.Asn1.Asn1EncodableVector();
+            siVec.Add(new Org.BouncyCastle.Asn1.DerInteger(1)); // issuerAndSerialNumber → version 1
+            siVec.Add(sid);
+            siVec.Add(digAlgId);
+            // signedAttrs/unsignedAttrs 없이 direct-signature
+            siVec.Add(sigAlgId);
+            siVec.Add(new Org.BouncyCastle.Asn1.DerOctetString(signature));
+            var signerInfoSeq = new Org.BouncyCastle.Asn1.DerSequence(siVec);
+
+            // 7) digestAlgorithms, certificates, encapContentInfo, signerInfos
+            var digestAlgos = new Org.BouncyCastle.Asn1.DerSet(digAlgId);
+            var certSet = new Org.BouncyCastle.Asn1.DerSet(bcCert.CertificateStructure);
+
+            // encapContentInfo: (1.8.9에서는 ContentInfo로 전달)
+            var encapContentInfo = new Org.BouncyCastle.Asn1.Cms.ContentInfo(
+                Org.BouncyCastle.Asn1.Pkcs.PkcsObjectIdentifiers.Data,
+                new Org.BouncyCastle.Asn1.BerOctetString(data)); // attached
+
+            var signerInfos = new Org.BouncyCastle.Asn1.DerSet(signerInfoSeq);
+
+            var sd = new Org.BouncyCastle.Asn1.Cms.SignedData(
+                digestAlgos,                 // SET OF AlgorithmIdentifier
+                encapContentInfo,            // ContentInfo (data + eContent)
+                certSet,                     // CertificateSet
+                null,                        // crls
+                signerInfos);                // SET OF SignerInfo(=DerSequence)
+
+            var outer = new Org.BouncyCastle.Asn1.Cms.ContentInfo(
+                Org.BouncyCastle.Asn1.Pkcs.PkcsObjectIdentifiers.SignedData,
+                sd);
+
+            return enc.Equals("BER", StringComparison.OrdinalIgnoreCase)
+                ? outer.GetEncoded("BER")
+                : outer.GetEncoded("DER");
+        }
+
         private static string ResolveSignatureAlgorithm(AsymmetricKeyParameter privKey)
         {
             if (privKey is Org.BouncyCastle.Crypto.Parameters.RsaKeyParameters)
