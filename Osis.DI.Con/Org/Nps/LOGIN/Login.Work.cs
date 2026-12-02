@@ -56,8 +56,10 @@ namespace Osis.DI.Con.Nps
 
         private static string RequiredString(Dictionary<string, object> data, string name)
         {
-            // 비공개 소스: 상용 서비스의 상세 업무 로직은 공개하지 않습니다.
-            throw new System.NotSupportedException("공개본에서는 해당 업무를 실행하지 않습니다.");
+            string value = GetString(data, name);
+            if (string.IsNullOrWhiteSpace(value))
+                throw new InvalidOperationException("응답에 " + name + " 값이 없습니다.");
+            return value;
         }
 
         private static void RequireSuccess(Dictionary<string, object> data)
